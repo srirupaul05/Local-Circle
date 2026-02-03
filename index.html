@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Circle - Make Genuine Friends in Your New City</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 50%, #ffd4eb 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: linear-gradient(90deg, #ff6b9d 0%, #ff8fb3 100%);
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.3);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .btn-login {
+            background: white;
+            color: #ff6b9d;
+        }
+
+        .btn-login:hover {
+            background: #fff5f9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-signup {
+            background: #ff3d7f;
+            color: white;
+        }
+
+        .btn-signup:hover {
+            background: #ff2270;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 61, 127, 0.4);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: #d91e6e;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            color: #b8196b;
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            background: linear-gradient(90deg, #ff6b9d 0%, #ff3d7f 100%);
+            color: white;
+            padding: 1.2rem 3rem;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 8px 25px rgba(255, 61, 127, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255, 61, 127, 0.5);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.15);
+            transition: all 0.3s ease;
+            border: 3px solid #ffe0f0;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.25);
+            border-color: #ff6b9d;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: #d91e6e;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .how-it-works {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8fb3 100%);
+            padding: 4rem 2rem;
+            margin: 4rem 0;
+        }
+
+        .how-it-works h2 {
+            text-align: center;
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .steps {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        .step {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            width: 250px;
+            text-align: center;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff3d7f 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+
+        .step h4 {
+            color: #d91e6e;
+            margin-bottom: 0.5rem;
+        }
+
+        .step p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            background: #ff6b9d;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">🤝</div>
+            Local Circle
+        </div>
+        <div class="nav-buttons">
+            <button class="btn btn-login" onclick="window.location.href='login.html'">Login</button>
+            <button class="btn btn-signup" onclick="window.location.href='signup.html'">Sign Up</button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Welcome to Your New City! 🏙️</h1>
+        <p>Make genuine, verified friends in your new location. No fake profiles, just real people ready to connect.</p>
+        <button class="cta-button" onclick="window.location.href='signup.html'">Get Started - It's Free!</button>
+    </section>
+
+    <section class="features">
+        <div class="feature-card">
+            <div class="feature-icon">✅</div>
+            <h3>100% Verified Profiles</h3>
+            <p>Every user is verified with ID proof. No fake ages, genders, or professions. Meet real, honest people.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🎯</div>
+            <h3>Smart Matching</h3>
+            <p>Our algorithm matches you with people nearby who share your interests. No endless scrolling required!</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">👥</div>
+            <h3>Friends First</h3>
+            <p>Focused on building genuine friendships. Dating is optional - authenticity is mandatory.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📍</div>
+            <h3>Local Connections</h3>
+            <p>Connect with people in your neighborhood. Perfect for newcomers, travelers, and professionals.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">💬</div>
+            <h3>Safe Chat</h3>
+            <p>Chat securely with your matches. Build connections at your own pace in a safe environment.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🎨</div>
+            <h3>Interest-Based</h3>
+            <p>Find people who love what you love - hobbies, sports, books, food, and more!</p>
+        </div>
+    </section>
+
+    <section class="how-it-works">
+        <h2>How It Works</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h4>Create Profile</h4>
+                <p>Sign up and verify your identity with ID proof. Add your interests and what you're looking for.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <h4>Get Matched</h4>
+                <p>Our smart algorithm finds people nearby who share your interests automatically.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <h4>Connect & Chat</h4>
+                <p>Start chatting with your matches and build genuine friendships in your new city!</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">4</div>
+                <h4>Meet Up</h4>
+                <p>Plan safe meetups and activities. Make your new city feel like home!</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 FriendConnect. Making cities friendlier, one connection at a time.</p>
+    </footer>
+</body>
+</html>

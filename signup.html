@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Local Circle</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 50%, #ffd4eb 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .navbar {
+            background: linear-gradient(90deg, #ff6b9d 0%, #ff8fb3 100%);
+            padding: 1rem 3rem;
+            margin: -2rem -2rem 2rem -2rem;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.3);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            width: 35px;
+            height: 35px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .signup-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 25px;
+            box-shadow: 0 10px 40px rgba(255, 107, 157, 0.2);
+        }
+
+        .signup-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .signup-header h1 {
+            color: #d91e6e;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .signup-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            color: #ff6b9d;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #ffe0f0;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: #d91e6e;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ffe0f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ff6b9d;
+            box-shadow: 0 0 10px rgba(255, 107, 157, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .file-upload {
+            border: 2px dashed #ff6b9d;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 10px;
+            background: #fff5f9;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .file-upload:hover {
+            background: #ffe0f0;
+            border-color: #ff3d7f;
+        }
+
+        .file-upload input {
+            display: none;
+        }
+
+        .file-upload-text {
+            color: #ff6b9d;
+            font-weight: 600;
+        }
+
+        .interests-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .interest-tag {
+            padding: 0.5rem 1rem;
+            background: #ffe0f0;
+            border: 2px solid #ffe0f0;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #d91e6e;
+            font-weight: 500;
+        }
+
+        .interest-tag:hover {
+            background: #ffd4eb;
+        }
+
+        .interest-tag.selected {
+            background: #ff6b9d;
+            color: white;
+            border-color: #ff6b9d;
+        }
+
+        .looking-for {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .radio-option {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid #ffe0f0;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .radio-option:hover {
+            background: #fff5f9;
+        }
+
+        .radio-option input {
+            display: none;
+        }
+
+        .radio-option.selected {
+            background: #ff6b9d;
+            color: white;
+            border-color: #ff6b9d;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(90deg, #ff6b9d 0%, #ff3d7f 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(255, 61, 127, 0.4);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255, 61, 127, 0.5);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #666;
+        }
+
+        .login-link a {
+            color: #ff6b9d;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .required {
+            color: #ff3d7f;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo" onclick="window.location.href='index.html'">
+            <div class="logo-icon">🤝</div>
+            FriendConnect
+        </div>
+    </nav>
+
+    <div class="signup-container">
+        <div class="signup-header">
+            <h1>Join FriendConnect</h1>
+            <p>Create your verified profile and start making genuine friends!</p>
+        </div>
+
+        <form id="signupForm">
+            <!-- Personal Information -->
+            <div class="form-section">
+                <h3 class="section-title">Personal Information</h3>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>First Name <span class="required">*</span></label>
+                        <input type="text" name="firstName" required placeholder="Enter your first name">
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name <span class="required">*</span></label>
+                        <input type="text" name="lastName" required placeholder="Enter your last name">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Email <span class="required">*</span></label>
+                        <input type="email" name="email" required placeholder="your.email@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number <span class="required">*</span></label>
+                        <input type="tel" name="phone" required placeholder="+1 234 567 8900">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Age <span class="required">*</span></label>
+                        <input type="number" name="age" required min="18" max="100" placeholder="18+">
+                    </div>
+                    <div class="form-group">
+                        <label>Gender <span class="required">*</span></label>
+                        <select name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Password <span class="required">*</span></label>
+                    <input type="password" name="password" required placeholder="Create a strong password">
+                </div>
+            </div>
+
+            <!-- Location & Professional Info -->
+            <div class="form-section">
+                <h3 class="section-title">Location & Professional Details</h3>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Current City <span class="required">*</span></label>
+                        <input type="text" name="city" required placeholder="Which city are you in?">
+                    </div>
+                    <div class="form-group">
+                        <label>Profession <span class="required">*</span></label>
+                        <input type="text" name="profession" required placeholder="Your profession/occupation">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Why are you here? <span class="required">*</span></label>
+                    <select name="reason" required>
+                        <option value="">Select reason</option>
+                        <option value="relocated">Just Relocated for Work</option>
+                        <option value="student">Student/University</option>
+                        <option value="traveling">Traveling/Tourism</option>
+                        <option value="temporary">Temporary Assignment</option>
+                        <option value="permanent">Permanent Move</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Tell us about yourself</label>
+                    <textarea name="bio" placeholder="Share a bit about yourself, what you enjoy doing, what you're looking for in friendships..."></textarea>
+                </div>
+            </div>
+
+            <!-- Interests -->
+            <div class="form-section">
+                <h3 class="section-title">Your Interests (Select at least 3)</h3>
+                <div class="interests-container" id="interestsContainer">
+                    <div class="interest-tag" data-interest="sports">🏃 Sports & Fitness</div>
+                    <div class="interest-tag" data-interest="music">🎵 Music</div>
+                    <div class="interest-tag" data-interest="food">🍕 Food & Cooking</div>
+                    <div class="interest-tag" data-interest="travel">✈️ Travel</div>
+                    <div class="interest-tag" data-interest="movies">🎬 Movies & TV</div>
+                    <div class="interest-tag" data-interest="reading">📚 Reading</div>
+                    <div class="interest-tag" data-interest="gaming">🎮 Gaming</div>
+                    <div class="interest-tag" data-interest="art">🎨 Art & Design</div>
+                    <div class="interest-tag" data-interest="tech">💻 Technology</div>
+                    <div class="interest-tag" data-interest="photography">📷 Photography</div>
+                    <div class="interest-tag" data-interest="hiking">🥾 Hiking & Outdoors</div>
+                    <div class="interest-tag" data-interest="coffee">☕ Coffee & Cafes</div>
+                </div>
+            </div>
+
+            <!-- What are you looking for -->
+            <div class="form-section">
+                <h3 class="section-title">What are you looking for? <span class="required">*</span></h3>
+                <div class="looking-for" id="lookingForContainer">
+                    <div class="radio-option" data-value="friends">
+                        <input type="radio" name="lookingFor" value="friends" required>
+                        <div>👥 Friends Only</div>
+                    </div>
+                    <div class="radio-option" data-value="both">
+                        <input type="radio" name="lookingFor" value="both" required>
+                        <div>💝 Friends & Dating</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Verification -->
+            <div class="form-section">
+                <h3 class="section-title">Identity Verification <span class="required">*</span></h3>
+                <div class="form-group">
+                    <label>Upload ID Proof (Driver's License, Passport, or Government ID)</label>
+                    <div class="file-upload" onclick="document.getElementById('idProof').click()">
+                        <input type="file" id="idProof" name="idProof" accept="image/*,.pdf" required>
+                        <div class="file-upload-text">
+                            📄 Click to upload your ID proof<br>
+                            <small style="color: #999;">Accepted formats: JPG, PNG, PDF (Max 5MB)</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Upload a Recent Selfie <span class="required">*</span></label>
+                    <div class="file-upload" onclick="document.getElementById('selfie').click()">
+                        <input type="file" id="selfie" name="selfie" accept="image/*" required>
+                        <div class="file-upload-text">
+                            🤳 Click to upload your selfie<br>
+                            <small style="color: #999;">This helps us verify your identity</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Create My Account</button>
+
+            <div class="login-link">
+                Already have an account? <a href="login.html">Login here</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Handle interest selection
+        const interestTags = document.querySelectorAll('.interest-tag');
+        let selectedInterests = [];
+
+        interestTags.forEach(tag => {
+            tag.addEventListener('click', function() {
+                this.classList.toggle('selected');
+                const interest = this.dataset.interest;
+                
+                if (selectedInterests.includes(interest)) {
+                    selectedInterests = selectedInterests.filter(i => i !== interest);
+                } else {
+                    selectedInterests.push(interest);
+                }
+            });
+        });
+
+        // Handle looking for selection
+        const radioOptions = document.querySelectorAll('.radio-option');
+        radioOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                radioOptions.forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+                this.querySelector('input').checked = true;
+            });
+        });
+
+        // Handle file upload display
+        document.getElementById('idProof').addEventListener('change', function(e) {
+            if (e.target.files.length > 0) {
+                e.target.parentElement.querySelector('.file-upload-text').innerHTML = 
+                    '✅ ' + e.target.files[0].name + '<br><small style="color: #999;">Click to change</small>';
+            }
+        });
+
+        document.getElementById('selfie').addEventListener('change', function(e) {
+            if (e.target.files.length > 0) {
+                e.target.parentElement.querySelector('.file-upload-text').innerHTML = 
+                    '✅ ' + e.target.files[0].name + '<br><small style="color: #999;">Click to change</small>';
+            }
+        });
+
+        // Handle form submission
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (selectedInterests.length < 3) {
+                alert('Please select at least 3 interests!');
+                return;
+            }
+
+            // In a real app, this would send data to server
+            alert('Account created successfully! Redirecting to your profile...');
+            window.location.href = 'profile.html';
+        });
+    </script>
+</body>
+</html>

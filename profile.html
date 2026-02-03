@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Local Circle</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 50%, #ffd4eb 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: linear-gradient(90deg, #ff6b9d 0%, #ff8fb3 100%);
+            padding: 1rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.3);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            width: 35px;
+            height: 35px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 2rem;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.15);
+            height: fit-content;
+            position: sticky;
+            top: 2rem;
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8fb3 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            margin: 0 auto 1rem;
+            border: 5px solid #ffe0f0;
+        }
+
+        .verified-badge {
+            display: inline-block;
+            background: #4CAF50;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .profile-name {
+            font-size: 1.8rem;
+            color: #d91e6e;
+            margin: 0.5rem 0;
+        }
+
+        .profile-info {
+            color: #666;
+            margin-bottom: 0.3rem;
+        }
+
+        .profile-section {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #ffe0f0;
+        }
+
+        .section-title {
+            color: #ff6b9d;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .interests-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .interest-badge {
+            background: #ffe0f0;
+            color: #d91e6e;
+            padding: 0.5rem 1rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .edit-profile-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(90deg, #ff6b9d 0%, #ff3d7f 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .edit-profile-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 61, 127, 0.4);
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.15);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            color: #d91e6e;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .view-all-link {
+            color: #ff6b9d;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .view-all-link:hover {
+            text-decoration: underline;
+        }
+
+        .friends-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .friend-card {
+            background: #fff5f9;
+            border: 2px solid #ffe0f0;
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .friend-card:hover {
+            transform: translateY(-5px);
+            border-color: #ff6b9d;
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.2);
+        }
+
+        .friend-photo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff8fb3 0%, #ffa6c9 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 0.8rem;
+        }
+
+        .friend-name {
+            color: #d91e6e;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .friend-info {
+            color: #666;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .match-percentage {
+            background: linear-gradient(90deg, #ff6b9d 0%, #ff3d7f 100%);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .chat-btn {
+            width: 100%;
+            padding: 0.6rem;
+            background: #ff6b9d;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            margin-top: 0.8rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .chat-btn:hover {
+            background: #ff3d7f;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-box {
+            background: #fff5f9;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid #ffe0f0;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ff6b9d;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo" onclick="window.location.href='index.html'">
+            <div class="logo-icon">🤝</div>
+            Local Circle
+        </div>
+        <div class="nav-menu">
+            <a href="profile.html" class="nav-link active">My Profile</a>
+            <a href="discover.html" class="nav-link">Discover Friends</a>
+            <a href="chat.html" class="nav-link">Messages</a>
+            <a href="#" class="nav-link">Settings</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <aside class="profile-card">
+            <div class="profile-header">
+                <div class="profile-photo">👤</div>
+                <div class="verified-badge">✓ Verified Profile</div>
+                <h2 class="profile-name">Srirup Paul</h2>
+                <p class="profile-info">📍 New York, NY</p>
+                <p class="profile-info">💼 Software Engineer</p>
+                <p class="profile-info">🎯 Looking for Friends</p>
+            </div>
+
+            <div class="profile-section">
+                <h3 class="section-title">About Me</h3>
+                <p style="color: #666; line-height: 1.6;">
+                    Just moved to NYC for work! Love hiking, trying new coffee shops, and exploring the city. Looking to meet genuine people who share similar interests.
+                </p>
+            </div>
+
+            <div class="profile-section">
+                <h3 class="section-title">My Interests</h3>
+                <div class="interests-list">
+                    <span class="interest-badge">🏃 Sports</span>
+                    <span class="interest-badge">☕ Coffee</span>
+                    <span class="interest-badge">📚 Reading</span>
+                    <span class="interest-badge">🥾 Hiking</span>
+                    <span class="interest-badge">🎵 Music</span>
+                    <span class="interest-badge">💻 Tech</span>
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <h3 class="section-title">Why I'm Here</h3>
+                <p style="color: #666;">Just Relocated for Work</p>
+            </div>
+
+            <button class="edit-profile-btn">Edit Profile</button>
+        </aside>
+
+        <main class="main-content">
+            <div class="content-card">
+                <div class="stats-container">
+                    <div class="stat-box">
+                        <div class="stat-number">24</div>
+                        <div class="stat-label">Friend Matches</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">Connections</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">Chats Active</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <div class="card-header">
+                    <h2 class="card-title">🎯 Your Top Matches</h2>
+                    <a href="discover.html" class="view-all-link">View All →</a>
+                </div>
+
+                <div class="friends-grid">
+                    <div class="friend-card">
+                        <div class="friend-photo">👨</div>
+                        <div class="friend-name">Mike Chen</div>
+                        <div class="friend-info">Software Developer</div>
+                        <div class="friend-info">📍 0.5 miles away</div>
+                        <div class="match-percentage">95% Match</div>
+                        <button class="chat-btn" onclick="window.location.href='chat.html'">Send Message</button>
+                    </div>
+
+                    <div class="friend-card">
+                        <div class="friend-photo">👩</div>
+                        <div class="friend-name">Emily Davis</div>
+                        <div class="friend-info">Marketing Manager</div>
+                        <div class="friend-info">📍 1.2 miles away</div>
+                        <div class="match-percentage">92% Match</div>
+                        <button class="chat-btn" onclick="window.location.href='chat.html'">Send Message</button>
+                    </div>
+
+                    <div class="friend-card">
+                        <div class="friend-photo">👨</div>
+                        <div class="friend-name">Alex Kumar</div>
+                        <div class="friend-info">Product Designer</div>
+                        <div class="friend-info">📍 0.8 miles away</div>
+                        <div class="match-percentage">89% Match</div>
+                        <button class="chat-btn" onclick="window.location.href='chat.html'">Send Message</button>
+                    </div>
+
+                    <div class="friend-card">
+                        <div class="friend-photo">👩</div>
+                        <div class="friend-name">Jessica Lee</div>
+                        <div class="friend-info">Teacher</div>
+                        <div class="friend-info">📍 1.5 miles away</div>
+                        <div class="match-percentage">87% Match</div>
+                        <button class="chat-btn" onclick="window.location.href='chat.html'">Send Message</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <div class="card-header">
+                    <h2 class="card-title">👥 Your Connections</h2>
+                    <a href="#" class="view-all-link">View All →</a>
+                </div>
+
+                <div class="friends-grid">
+                    <div class="friend-card">
+                        <div class="friend-photo">👨</div>
+                        <div class="friend-name">David Park</div>
+                        <div class="friend-info">Engineer</div>
+                        <div class="friend-info">Connected 2 days ago</div>
+                        <button class="chat-btn" onclick="window.location.href='chat.html'">Message</button>
+                    </div>
+
+                    <div class="friend-card">
+                        <div class="friend-photo">👩</div>
+                        <div class="friend-name">Rachel Green</div>
+                        <div class="friend-info">Photographer</div>
+                        <div class="friend-info">Connected 5 days ago</div>
+                        <button class="chat-btn" onclick="window.location.href='chat.html'">Message</button>
+                    </div>
+
+                    <div class="friend-card">
+                        <div class="friend-photo">👨</div>
+                        <div class="friend-name">Tom Wilson</div>
+                        <div class="friend-info">Chef</div>
+                        <div class="friend-info">Connected 1 week ago</div>
+                        <button class="chat-btn" onclick="window.location.href='chat.html'">Message</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
