@@ -19,6 +19,12 @@ The main objective of this project was to practise HTML by building a website ar
 
 It helped explore how different web pages can be structured and connected to create a unified website experience.
 
+## Images
+
+<img width="1468" height="834" alt="Screenshot 2026-12-25 at 2 36 21 PM" src="https://github.com/user-attachments/assets/35a8e52e-2d0e-4ecb-80dd-79b68fa025c6" />
+<img width="1470" height="838" alt="Screenshot 2026-12-25 at 2 36 33 PM" src="https://github.com/user-attachments/assets/9cf9da5d-e241-4064-a313-0c3340c43f3b" />
+
+
 ## 📄 Pages
 
 The project consists of six HTML pages:
